@@ -283,49 +283,51 @@ export default function ChecklistPage({ onNavigate }: ChecklistPageProps) {
                 {!collapsedCategories.includes(category.id) && (
                   <div className="space-y-3">
                     {category.items.map((item, itemIndex) => (
-                  <motion.div
-                    key={item.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4 + catIndex * 0.1 + itemIndex * 0.05, duration: 0.4 }}
-                    whileHover={{ x: 5 }}
-                    className={`flex items-center gap-3 p-3 rounded-lg transition-all cursor-pointer ${
-                      item.checked
-                        ? 'bg-green-50 dark:bg-green-900/20'
-                        : 'bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600'
-                    }`}
-                    onClick={() => toggleItem(category.id, item.id)}
-                  >
-                    <button
-                      className={`flex-shrink-0 w-6 h-6 rounded transition-colors ${
-                        item.checked
-                          ? 'bg-green-500 text-white'
-                          : 'bg-white dark:bg-gray-600 border-2 border-gray-300 dark:border-gray-500'
-                      }`}
-                      aria-label={item.checked ? 'Marcar como não concluído' : 'Marcar como concluído'}
-                    >
-                      {item.checked ? (
-                        <CheckSquare className="w-6 h-6" />
-                      ) : (
-                        <Square className="w-6 h-6" />
-                      )}
-                    </button>
-                    <span
-                      className={`flex-1 ${
-                        item.checked
-                          ? 'text-gray-500 dark:text-gray-400 line-through'
-                          : 'text-gray-900 dark:text-white'
-                      }`}
-                    >
-                      {item.text}
-                    </span>
-                  </motion.div>
-                ))}
+                      <motion.div
+                        key={item.id}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.4 + catIndex * 0.1 + itemIndex * 0.05, duration: 0.4 }}
+                        whileHover={{ x: 5 }}
+                        className={`flex items-center gap-3 p-3 rounded-lg transition-all cursor-pointer ${
+                          item.checked
+                            ? 'bg-green-50 dark:bg-green-900/20'
+                            : 'bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600'
+                        }`}
+                        onClick={() => toggleItem(category.id, item.id)}
+                      >
+                        <button
+                          className={`flex-shrink-0 w-6 h-6 rounded transition-colors ${
+                            item.checked
+                              ? 'bg-green-500 text-white'
+                              : 'bg-white dark:bg-gray-600 border-2 border-gray-300 dark:border-gray-500'
+                          }`}
+                          aria-label={item.checked ? 'Marcar como não concluído' : 'Marcar como concluído'}
+                        >
+                          {item.checked ? (
+                            <CheckSquare className="w-6 h-6" />
+                          ) : (
+                            <Square className="w-6 h-6" />
+                          )}
+                        </button>
+                        <span
+                          className={`flex-1 ${
+                            item.checked
+                              ? 'text-gray-500 dark:text-gray-400 line-through'
+                              : 'text-gray-900 dark:text-white'
+                          }`}
+                        >
+                          {item.text}
+                        </span>
+                      </motion.div>
+                    ))}
+                  </div>
+                )}
               </div>
-           {lista.map((item, index) => (
-  <motion.div key={index}>
-    <div>
-      {item.nome}
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </div>
-  </motion.div>
-))}
+  );
+}
